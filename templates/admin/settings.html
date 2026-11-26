@@ -1,0 +1,4 @@
+{% extends "admin/base.html" %}{% block a %}<form method="post" enctype="multipart/form-data" class="box wide"><input type="hidden" name="_t" value="{{token}}"><h2>Site settings</h2>
+{% for k,l in [('business_name','Business name'),('tagline','Tagline'),('announcement','Top announcement bar (empty = hidden)'),('whatsapp','WhatsApp number (e.g. 2519xxxxxxxx)'),('telegram','Telegram username (no @)'),('currency','Currency label')] %}<label>{{l}}<input name="{{k}}" maxlength="300" value="{{S[k]}}"></label>{% endfor %}
+<label>Logo (PNG/JPG/WEBP, max 3 MB){% if S.logo %}<br><img src="/logo" style="height:60px" alt="">{% endif %}<input type="file" name="logo" accept="image/*"></label>
+{% if S.logo %}<label><input type="checkbox" name="remove_logo"> Remove logo</label>{% endif %}<button class="btn">Save</button></form>{% endblock %}

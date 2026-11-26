@@ -1,0 +1,1 @@
+{% extends "base.html" %}{% block body %}<h2>{% if s %}Results for "{{s}}"{% else %}Products{% endif %}</h2><div class="grid">{% for p in products %}{% include "_card.html" %}{% else %}<p>No products found.</p>{% endfor %}</div>{% endblock %}

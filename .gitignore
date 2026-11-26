@@ -1,0 +1,9 @@
+store.db
+store.db-*
+uploads/
+secret.key
+__pycache__/
+*.pyc
+venv/
+.env
+*.zip

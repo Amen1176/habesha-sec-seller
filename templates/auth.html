@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<form method="post" class="box"><input type="hidden" name="_t" value="{{token}}">
+<h2>{{'Create account' if mode=='register' else 'Login'}}</h2>
+{% if mode=='register' %}<label>Name<input name="name" required maxlength="80"></label><label>Phone<input name="phone" maxlength="30"></label>{% endif %}
+<label>Email<input type="email" name="email" required maxlength="120"></label><label>Password{% if mode=='register' %} (8+ characters){% endif %}<input type="password" name="pw" required minlength="{{8 if mode=='register' else 1}}"></label>
+<button class="btn">{{'Sign up' if mode=='register' else 'Login'}}</button>
+<p>{% if mode=='login' %}No account? <a href="/register">Sign up</a>{% else %}Have an account? <a href="/login">Login</a>{% endif %}</p></form>{% endblock %}

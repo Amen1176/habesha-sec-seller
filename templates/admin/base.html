@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}<div class="adminbar"><a href="/admin">Dashboard</a><a href="/admin/orders?status=pending">Pending{% if pending_n %} ({{pending_n}}){% endif %}</a><a href="/admin/orders">All orders</a><a href="/admin/products">Products</a><a href="/admin/categories">Categories</a>
+<a href="/admin/payments">Payment methods</a><a href="/admin/coupons">Coupons</a><a href="/admin/users">Users</a><a href="/admin/sync">Price sync</a><a href="/admin/settings">Settings</a></div>
+{% block a %}{% endblock %}{% endblock %}

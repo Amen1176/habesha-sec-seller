@@ -1,0 +1,9 @@
+{% extends "admin/base.html" %}{% block a %}<h2>Automatic price updates</h2>
+<p>Every few hours the site visits the Source URL of each product that has Auto price turned on, reads the new price, and sets your price = their price + markup %.</p>
+<form method="post" class="box wide"><input type="hidden" name="_t" value="{{token}}"><input type="hidden" name="action" value="save">
+<label><input type="checkbox" name="enabled" {{'checked' if S.sync_enabled=='1'}}> Automatic checks enabled</label>
+<label>Markup % (your profit)<input name="markup" type="number" step="0.1" min="0" value="{{S.markup}}"></label>
+<label>Check every (hours)<input name="hours" type="number" min="1" value="{{S.sync_hours}}"></label><button class="btn">Save</button></form>
+<form method="post"><input type="hidden" name="_t" value="{{token}}"><input type="hidden" name="action" value="run"><button class="btn alt">Check prices now</button></form>
+<h3>Recent checks</h3><table><tr><th>Time</th><th>Product</th><th>Old cost</th><th>New cost</th><th>Result</th></tr>
+{% for l in log %}<tr><td>{{l.ts}}</td><td>{{l.product}}</td><td>{{l.old|int}}</td><td>{{l.new|int if l.new else '-'}}</td><td>{{l.result}}</td></tr>{% else %}<tr><td colspan="5">Nothing yet.</td></tr>{% endfor %}</table>{% endblock %}

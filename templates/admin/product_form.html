@@ -1,0 +1,12 @@
+{% extends "admin/base.html" %}{% block a %}<form method="post" enctype="multipart/form-data" class="box wide"><input type="hidden" name="_t" value="{{token}}"><h2>{{'Edit' if p else 'Add'}} product</h2>
+<label>Name<input name="name" required maxlength="150" value="{{p.name if p}}"></label>
+<label>Category<select name="category_id"><option value="">-</option>{% for c in allcats %}<option value="{{c.id}}" {{'selected' if p and p.category_id==c.id}}>{{c.name}}</option>{% endfor %}</select></label>
+<label>Description<textarea name="description" maxlength="2000">{{p.description if p}}</textarea></label>
+<label>Your cost<input name="cost" type="number" step="any" min="0" value="{{p.cost if p else 0}}"></label>
+<label>Selling price<input name="price" type="number" step="any" min="0" value="{{p.price if p else 0}}"></label>
+<label>Product logo / image - upload (PNG/JPG/WEBP, max 3 MB)<input type="file" name="image_file" accept="image/*"></label>{% if p and p.image %}<div class="img" style="max-width:160px">{% include "_img.html" %}</div><label><input type="checkbox" name="remove_image"> Remove image</label>{% endif %}<label>...or image link (https)<input name="image_url" value="{{p.image if p and p.image.startswith('http')}}"></label>
+<label>Ask customer for<select name="input_type">{% for v,l in [('none','Nothing extra'),('username','Telegram username (Stars, Premium...)'),('link','Telegram post link (views, reactions...)')] %}<option value="{{v}}" {{'selected' if p and p.input_type==v}}>{{l}}</option>{% endfor %}</select></label>
+<label>Source URL on ethio-viral.com (for automatic price updates)<input name="source_url" value="{{p.source_url if p}}" placeholder="https://ethio-viral.com/store/product/..."></label>
+<label><input type="checkbox" name="auto_sync" {{'checked' if p and p.auto_sync}}> Auto-update price from source (+ markup %)</label>
+<label><input type="checkbox" name="featured" {{'checked' if p and p.featured}}> Featured on home page</label>
+<label><input type="checkbox" name="active" {{'checked' if not p or p.active}}> Visible in shop</label><button class="btn">Save</button></form>{% endblock %}

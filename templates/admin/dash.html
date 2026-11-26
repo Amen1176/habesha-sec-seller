@@ -1,0 +1,4 @@
+{% extends "admin/base.html" %}{% block a %}{% if pend %}<h2 class="alert">{{pend|length}} order(s) waiting for your decision</h2>{% for o in pend %}{% include "admin/_review.html" %}{% endfor %}{% endif %}<div class="stats"><div><small>Revenue (approved)</small><b>{{money(st.revenue)}}</b></div><div><small>Profit</small><b>{{money(st.profit)}}</b></div>
+<div><small>Pending orders</small><b>{{st.pending}}</b></div><div><small>Orders</small><b>{{st.orders}}</b></div><div><small>Users</small><b>{{st.users}}</b></div><div><small>Products</small><b>{{st.products}}</b></div></div>
+<h3>Recent orders</h3><table><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr>
+{% for o in recent %}<tr><td><a href="/admin/orders/{{o.id}}">{{o.id}}</a></td><td>{{o.email}}</td><td>{{money(o.total)}}</td><td><span class="tag {{o.status}}">{{o.status}}</span></td></tr>{% endfor %}</table>{% endblock %}

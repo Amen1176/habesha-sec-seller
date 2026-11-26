@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}<h2>Order #{{o.id}} <span class="tag {{o.status}}">{{o.status}}</span></h2>
+{% if o.status=='pending' %}<div class="flash">Pending: the seller is checking your payment. Your product appears here once approved.</div>{% endif %}
+{% if o.status=='rejected' %}<div class="flash err"><b>Rejected.</b> {{o.reject_reason}}</div>{% endif %}
+<table>{% for i in items %}<tr><td>{{i.name}} x {{i.qty}}{% if i.target %}<br><small>{{i.target}}</small>{% endif %}</td><td>{{money(i.price*i.qty)}}</td></tr>{% endfor %}
+{% if o.discount %}<tr><td>Discount {{o.coupon}}</td><td>- {{money(o.discount)}}</td></tr>{% endif %}<tr><th>Total</th><th>{{money(o.total)}}</th></tr></table>
+<p>Paid via {{o.payment_method}}{% if o.payment_ref %} &middot; ref {{o.payment_ref}}{% endif %}</p>
+{% if o.status=='approved' %}<div class="flash ok"><b>Your product:</b>{% if o.delivery_text %}<pre>{{o.delivery_text}}</pre>{% endif %}
+{% if o.delivery_link %}<p><a href="{{o.delivery_link}}" target="_blank" rel="noopener noreferrer nofollow">{{o.delivery_link}}</a></p>{% endif %}
+{% if o.delivery_file %}{% if o.delivery_file.endswith(('.mp4','.webm')) %}<video controls src="/file/{{o.delivery_file}}" style="max-width:100%"></video>{% else %}<img src="/file/{{o.delivery_file}}" style="max-width:100%" alt="">{% endif %}{% endif %}</div>{% endif %}{% endblock %}

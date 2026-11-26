@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}{{S.business_name}}{% endblock %}</title><link rel="stylesheet" href="{{url_for('static',filename='style.css')}}"><script src="{{url_for('static',filename='app.js')}}" defer></script></head><body>
+{% if S.announcement %}<div class="ann">{{S.announcement}}</div>{% endif %}
+<header><div class="wrap nav"><a class="logo" href="/">{% if S.logo %}<img src="/logo" alt="{{S.business_name}}" class="logoimg">{% endif %}<span>{{S.business_name}}</span></a>
+<form action="/shop" class="search"><input name="q" placeholder="Search products..." maxlength="60"><button>Search</button></form>
+<nav><a href="/shop">Shop</a><a href="/cart">Cart ({{cart_n}})</a>
+{% if me %}<a href="/orders">My orders</a><a href="/profile">Account</a>{% if me.is_admin %}<a class="adm" href="/admin">Admin{% if pending_n %} ({{pending_n}}){% endif %}</a>{% endif %}
+<form method="post" action="/logout" class="inline"><input type="hidden" name="_t" value="{{token}}"><button class="link">Logout</button></form>
+{% else %}<a href="/login">Login</a><a class="btn sm" href="/register">Sign up</a>{% endif %}</nav></div>
+<div class="wrap cats">{% for c in cats %}<a href="/shop?cat={{c.id}}">{{c.icon}} {{c.name}}</a>{% endfor %}</div></header>
+<main class="wrap">{% for cat,m in get_flashed_messages(with_categories=true) %}<div class="flash {{cat}}">{{m}}</div>{% endfor %}{% block body %}{% endblock %}</main>
+<footer><div class="wrap">&copy; {{S.business_name}} &middot; Addis Ababa, Ethiopia
+{% if S.whatsapp %} &middot; <a href="https://wa.me/{{S.whatsapp|urlencode}}">WhatsApp</a>{% endif %}{% if S.telegram %} &middot; <a href="https://t.me/{{S.telegram|urlencode}}">Telegram</a>{% endif %}
+<br>Pay with Telebirr &middot; CBE &middot; Abyssinia &middot; Binance Pay &middot; USDT</div></footer></body></html>

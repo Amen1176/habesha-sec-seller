@@ -1,0 +1,12 @@
+<div class="review"><div class="rhead"><b>Order #{{o.id}}</b> <span class="tag {{o.status}}">{{o.status}}</span> <span>{{o.created}}</span> <span class="amt">{{money(o.total)}}</span></div>
+<div class="rgrid"><div class="rproof">{% if o.proof %}<a href="/file/{{o.proof}}" target="_blank" rel="noopener"><img src="/file/{{o.proof}}" alt="payment screenshot"></a>{% else %}<div class="noproof">NO SCREENSHOT</div>{% endif %}</div>
+<div><p>Customer: {{o.email}}<br>Telegram: <b>@{{o.telegram}}</b></p>
+<p>Paid via: <b>{{o.payment_method}}</b><br>TRANSACTION ID: <span class="txid">{{o.payment_ref or 'NOT GIVEN'}}</span></p>
+<ul>{% for i in o.lines %}<li>{{i.name}} x {{i.qty}}{% if i.target %} &rarr; <b>{{i.target}}</b>{% endif %}</li>{% endfor %}</ul>
+{% if o.coupon %}<p>Coupon: {{o.coupon}} (-{{money(o.discount)}})</p>{% endif %}{% if o.note %}<p>Note: {{o.note}}</p>{% endif %}
+<form method="post" action="/admin/orders/{{o.id}}" enctype="multipart/form-data"><input type="hidden" name="_t" value="{{token}}"><input type="hidden" name="back" value="queue">
+<p class="hint">To APPROVE fill at least one: message, link, image or video. To REJECT, write a reason (optional).</p>
+<label>Message / code / account details<textarea name="delivery_text" maxlength="4000"></textarea></label><label>Link<input name="delivery_link" placeholder="https://..."></label>
+<label>Image or video<input type="file" name="delivery_file" accept="image/*,video/mp4,video/webm"></label><label>Reject reason<input name="reason" maxlength="500"></label>
+<div class="actions"><button class="btn" name="action" value="approve">APPROVE and send</button><button class="btn danger" name="action" value="reject" data-confirm="Reject this order?">REJECT</button></div></form>
+<a href="/admin/orders/{{o.id}}">Open full order</a></div></div></div>

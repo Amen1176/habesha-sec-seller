@@ -1,0 +1,1 @@
+{% if p.image %}<img src="{{ p.image if p.image.startswith('http') else '/pimg/' ~ p.image }}" alt="{{p.name}}" referrerpolicy="no-referrer">{% else %}<div class="badge" style="--c:{{p.name|brand_color}}"><b>{{p.name|brand_txt}}</b></div>{% endif %}

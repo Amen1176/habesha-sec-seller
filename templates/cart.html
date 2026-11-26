@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}<h2>Your cart</h2>
+{% if lines %}<form method="post" action="/cart/update"><input type="hidden" name="_t" value="{{token}}"><table>
+<tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+{% for p,n in lines %}<tr><td>{{p.name}}</td><td>{{money(p.price)}}</td><td><input name="q_{{p.id}}" type="number" min="0" max="50" value="{{n}}" style="width:70px"></td><td>{{money(p.price*n)}}</td></tr>{% endfor %}
+<tr><th colspan="3">Subtotal</th><th>{{money(sub)}}</th></tr></table><button class="btn alt">Update cart</button> <a class="btn" href="/checkout">Checkout</a></form>
+{% else %}<p>Cart is empty. <a href="/shop">Browse products</a></p>{% endif %}{% endblock %}

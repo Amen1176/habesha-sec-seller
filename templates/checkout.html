@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block body %}<h2>Checkout</h2><div class="two"><div>
+<table>{% for p,n in lines %}<tr><td>{{p.name}} x {{n}}</td><td>{{money(p.price*n)}}</td></tr>{% endfor %}
+<tr><td>Subtotal</td><td>{{money(sub)}}</td></tr>{% if disc %}<tr><td>Discount ({{code}})</td><td>- {{money(disc)}}</td></tr>{% endif %}
+<tr><th>Total to pay</th><th>{{money(sub-disc)}}</th></tr></table>
+<form method="post" class="inline"><input type="hidden" name="_t" value="{{token}}"><input name="coupon" placeholder="Coupon code" value="{{code}}" maxlength="40"><button class="btn alt">Apply</button></form>
+<h3>Pay to one of these accounts</h3>{% for m in pms %}<div class="pm"><b>{{m.name}}</b><br>{{m.account_name}}<br><code>{{m.account_number}}</code><br><small>{{m.instructions}}</small></div>{% endfor %}</div>
+<form method="post" enctype="multipart/form-data"><input type="hidden" name="_t" value="{{token}}"><input type="hidden" name="action" value="place"><input type="hidden" name="coupon" value="{{code}}">
+<h3>Your details</h3>
+<label>Your Telegram username *<input name="telegram" required maxlength="33" placeholder="@yourname" value="{{request.form.get('telegram','')}}"></label>
+{% for p,n in lines %}{% if p.input_type=='username' %}<label>Telegram username for: {{p.name}} *<input name="t_{{p.id}}" required maxlength="33" placeholder="@username" value="{{request.form.get('t_'~p.id,'')}}"></label>
+{% elif p.input_type=='link' %}<label>Telegram post link for: {{p.name}} *<input name="t_{{p.id}}" required maxlength="200" placeholder="https://t.me/channel/123" value="{{request.form.get('t_'~p.id,'')}}"></label>{% endif %}{% endfor %}
+<h3>Payment</h3>{% for m in pms %}<label class="pm"><input type="radio" name="pm" value="{{m.id}}" required> {{m.name}}</label>{% endfor %}
+<p class="hint">Enter the transaction ID <b>or</b> upload the payment screenshot. At least one is required (both is best).</p>
+<label>Transaction ID<input name="ref" maxlength="100" value="{{request.form.get('ref','')}}"></label>
+<label>Payment screenshot (PNG/JPG/WEBP, max 5 MB)<input type="file" name="proof" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<label>Note (optional)<textarea name="note" maxlength="500"></textarea></label><button class="btn">Place order</button></form></div>{% endblock %}

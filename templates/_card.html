@@ -1,0 +1,1 @@
+<a class="card" href="/product/{{p.id}}"><div class="img">{% set lg = pimg(p) %}{% if lg %}<img class="lg" data-fb="1" src="{{lg}}" alt="" loading="lazy" referrerpolicy="no-referrer">{% endif %}<span class="fb">{{p.name[0]}}</span></div><h3>{{p.name}}</h3><div class="price">{{money(p.price)}}</div></a>

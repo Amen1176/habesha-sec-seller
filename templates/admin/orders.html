@@ -1,0 +1,8 @@
+{% extends "admin/base.html" %}{% block a %}<h2>Orders</h2>
+<p>{% for s in ['','pending','approved','rejected'] %}<a class="btn sm {{'' if st==s else 'alt'}}" href="?status={{s}}">{{s or 'all'}}</a> {% endfor %}</p>
+{% if pend is not none %}{% for o in pend %}{% include "admin/_review.html" %}{% else %}<p>No pending orders.</p>{% endfor %}
+{% else %}<table><tr><th>#</th><th>Date</th><th>Customer</th><th>Total</th><th>Payment / Transaction ID</th><th>Screenshot</th><th>Status</th></tr>
+{% for o in rows %}<tr><td><a href="/admin/orders/{{o.id}}">{{o.id}}</a></td><td>{{o.created}}</td><td>{{o.email}}<br>@{{o.telegram}}</td><td>{{money(o.total)}}</td>
+<td>{{o.payment_method}}<br><code>{{o.payment_ref or 'not given'}}</code></td>
+<td>{% if o.proof %}<a href="/file/{{o.proof}}" target="_blank" rel="noopener"><img class="thumb" src="/file/{{o.proof}}" alt=""></a>{% else %}none{% endif %}</td>
+<td><span class="tag {{o.status}}">{{o.status}}</span></td></tr>{% endfor %}</table>{% endif %}{% endblock %}

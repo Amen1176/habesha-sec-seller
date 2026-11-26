@@ -1,0 +1,21 @@
+{% extends "admin/base.html" %}{% block a %}<p class="hint">Only you (admin) can see the payment proof below.</p><h2>Order #{{o.id}} <span class="tag {{o.status}}">{{o.status}}</span></h2>
+<div class="panel"><h3>Payment proof</h3>
+<p>Method: <b>{{o.payment_method}}</b></p>
+<p>Transaction ID: <span class="txid">{{o.payment_ref or 'NOT GIVEN'}}</span></p>
+<p>Amount to receive: <b>{{money(o.total)}}</b></p>
+{% if o.proof %}<p>Screenshot:</p><a href="/file/{{o.proof}}" target="_blank" rel="noopener"><img src="/file/{{o.proof}}" class="proof" alt="payment screenshot"></a>{% else %}<p>Screenshot: <b>not uploaded</b></p>{% endif %}</div>
+<div class="panel"><h3>Customer</h3><p>{{o.uname}} &middot; {{o.email}} &middot; {{o.phone}} &middot; {{o.created}}<br>Telegram: <b>@{{o.telegram}}</b></p>
+<table>{% for i in items %}<tr><td>{{i.name}} x {{i.qty}}{% if i.target %}<br>Customer input: <b>{{i.target}}</b>{% endif %}</td><td>{{money(i.price*i.qty)}}</td></tr>{% endfor %}
+<tr><td>Discount {{o.coupon or ''}}</td><td>- {{money(o.discount)}}</td></tr><tr><th>Total</th><th>{{money(o.total)}}</th></tr><tr><td>Profit</td><td>{{money(o.total-o.cost_total)}}</td></tr></table>
+{% if o.note %}<p>Customer note: {{o.note}}</p>{% endif %}</div>
+<form method="post" enctype="multipart/form-data" class="panel"><input type="hidden" name="_t" value="{{token}}"><h3>Your decision</h3>
+{% if o.reject_reason %}<p>Reject reason: {{o.reject_reason}}</p>{% endif %}
+<p class="hint">To APPROVE, fill at least one: message, link, image or video. To REJECT, optionally write a reason.</p>
+<label>Message / code / account details<textarea name="delivery_text" maxlength="4000">{{o.delivery_text or ''}}</textarea></label>
+<label>Link<input name="delivery_link" value="{{o.delivery_link or ''}}" placeholder="https://..."></label>
+<label>Image or video (PNG/JPG/GIF/WEBP/MP4/WEBM, max 50 MB){% if o.delivery_file %} - current file is kept unless you upload a new one{% endif %}<input type="file" name="delivery_file" accept="image/*,video/mp4,video/webm"></label>
+<label>Reject reason (shown to customer)<input name="reason" maxlength="500"></label>
+<div class="actions"><button class="btn" name="action" value="approve">APPROVE and send</button>
+<button class="btn danger" name="action" value="reject" data-confirm="Reject this order?">REJECT</button>
+{% if o.status!='pending' %}<button class="btn alt" name="action" value="pending">Back to pending</button>{% endif %}</div></form>
+<form method="post" action="/admin/orders/delete/{{o.id}}" class="inline" data-confirm="Delete this order and its files?"><input type="hidden" name="_t" value="{{token}}"><button class="link">Delete order</button></form>{% endblock %}

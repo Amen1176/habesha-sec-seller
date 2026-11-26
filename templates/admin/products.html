@@ -1,0 +1,7 @@
+{% extends "admin/base.html" %}{% block a %}<h2>Products <a class="btn sm" href="/admin/products/edit">+ Add product</a></h2>
+<form method="post" action="/admin/products/markup" class="inline" data-confirm="Overwrite ALL selling prices?"><input type="hidden" name="_t" value="{{token}}">
+Set every price to cost + <input name="percent" type="number" step="0.1" min="0" value="30" style="width:80px">% <button class="btn alt">Apply</button></form>
+<form method="post" action="/admin/products/logos" class="inline"><input type="hidden" name="_t" value="{{token}}"><button class="btn alt">Fetch missing logos from ethio-viral.com</button></form><p class="hint">Products with price 0 or hidden are not shown to customers.</p>
+<table><tr><th>Name</th><th>Category</th><th>Cost</th><th>Price</th><th>Profit</th><th>Auto price</th><th>Status</th><th></th></tr>
+{% for p in rows %}<tr><td>{{p.name}}</td><td>{{p.cname}}</td><td>{{p.cost|int}}</td><td>{{p.price|int}}</td><td>{{(p.price-p.cost)|int}}</td><td>{{'On' if p.auto_sync else '-'}}</td><td>{{'Active' if p.active else 'Hidden'}}</td>
+<td><a href="/admin/products/edit/{{p.id}}">Edit</a><form method="post" action="/admin/products/delete/{{p.id}}" class="inline" data-confirm="Delete?"><input type="hidden" name="_t" value="{{token}}"><button class="link">Delete</button></form></td></tr>{% endfor %}</table>{% endblock %}

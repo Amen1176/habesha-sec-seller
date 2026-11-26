@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<section class="hero">{% if S.logo %}<img src="/logo" class="herologo" alt="">{% endif %}<div class="term">root@habesha:~$ ./open_store</div><h1>{{S.business_name}}</h1><p>{{S.tagline}}</p><a class="btn" href="/shop">Shop now</a></section>
+<h2>Featured</h2><div class="grid">{% for p in feat %}{% include "_card.html" %}{% else %}<p>No products yet.</p>{% endfor %}</div>
+<h2>New arrivals</h2><div class="grid">{% for p in new %}{% include "_card.html" %}{% endfor %}</div>{% endblock %}
